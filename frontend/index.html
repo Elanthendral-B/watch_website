@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Timecraft — AI-Powered Watch Shopping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Announcement Strip -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>Complimentary Insured Shipping above ₹4,999 &nbsp;•&nbsp; Ask our AI Stylist for instant budget picks</span>
+      <div class="announcement-links">
+        <button class="text-link-btn" id="announcementChatBtn" type="button">Launch AI Assistant →</button>
+        <a href="#footer">Help Center</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" aria-label="Royal Timecraft Home">
+        <span class="logo-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="18" cy="18" r="2.2" fill="currentColor" />
+            <path d="M18 4v3M18 29v3M4 18h3M29 18h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M18 18l5-6M18 18l-3.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">ROYAL TIMECRAFT</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#categories">Collections</a>
+        <a href="#bestsellers">Shop</a>
+        <a href="#brands">Brands</a>
+        <a href="#editorial">About</a>
+        <a href="#stories">Stories</a>
+        <a href="#footer">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <form class="search-box" id="searchForm" role="search">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search watches, styles..."
+            aria-label="Search watches"
+          />
+          <button type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </form>
+
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="Toggle Dark / Light Theme" aria-label="Toggle theme">
+          <span id="themeIcon">☀</span>
+        </button>
+
+        <button class="icon-btn badge-btn" id="wishlistHeaderBtn" type="button" title="Saved Wishlist" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 20.5s-7.5-4.6-9.5-9.1C1 7.8 3.2 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.6 0 5.8 3.3 4.3 6.9-2 4.5-9.5 9.1-9.5 9.1z" />
+          </svg>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">TIMELESS STYLE. FOR EVERY STORY.</p>
+          <h1>More Than<br />Just Time</h1>
+          <p class="hero-subtitle">
+            Discover a curated collection of luxury, automatic, sports, and everyday watches—guided by our Groq-powered AI watch concierge built to match your style and budget.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#bestsellers" class="btn btn-gold">Shop Collection <span aria-hidden="true">→</span></a>
+            <button type="button" class="btn btn-outline" id="heroAiBtn">
+              <span class="sparkle-dot" aria-hidden="true"></span> Ask AI Stylist
+            </button>
+          </div>
+          <div class="backend-pill" id="backendStatusPill">
+            <span class="status-dot" id="backendStatusDot"></span>
+            <span id="backendStatusText">Connecting to Royal Timecraft backend…</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <span class="handwritten-note">A Better<br />Time<br />Ahead</span>
+          <div class="hero-watch-frame">
+            <div class="hero-watch-art" id="heroWatchArt"></div>
+            <div class="hero-watch-tag">
+              <small>FLAGSHIP PICK</small>
+              <strong>Tissot PRX Powermatic 80</strong>
+              <span>₹68,500 • Automatic</span>
+            </div>
+          </div>
+          <div class="hero-vertical-tags" aria-hidden="true">
+            <span>PEOPLE</span>
+            <span>STYLE</span>
+            <span>STORIES</span>
+            <span>WATCHES</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Highlights Strip -->
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="13" height="10" rx="1"/><path d="M15 9h4l3 4v3h-7V9z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          <div>
+            <strong>Free Shipping</strong>
+            <span>Orders above ₹4,999</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <div>
+            <strong>Authentic Craft</strong>
+            <span>Curated quality checks</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 1 2.3 5.7"/><path d="M4 16v-4h4"/></svg>
+          <div>
+            <strong>Easy Returns</strong>
+            <span>Simple 7-day policy</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1"/><rect x="17" y="13" width="4" height="6" rx="1"/></svg>
+          <div>
+            <strong>AI Concierge</strong>
+            <span>Instant Groq-powered help</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Logos Strip -->
+    <section class="brands-section" id="brands">
+      <div class="container">
+        <div class="brands-row" id="brandsRow">
+          <button type="button" class="brand-chip" data-brand="all">ALL</button>
+          <button type="button" class="brand-chip" data-brand="Tissot">TISSOT</button>
+          <button type="button" class="brand-chip" data-brand="Seiko">SEIKO</button>
+          <button type="button" class="brand-chip" data-brand="Citizen">CITIZEN</button>
+          <button type="button" class="brand-chip" data-brand="Casio">CASIO</button>
+          <button type="button" class="brand-chip" data-brand="Titan">TITAN</button>
+          <button type="button" class="brand-chip" data-brand="Fossil">FOSSIL</button>
+          <button type="button" class="brand-chip" data-brand="Daniel Wellington">DW CLASSIC</button>
+          <button type="button" class="brand-chip" data-brand="Amazfit">AMAZFIT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section class="section-block" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">SHOP BY CATEGORY</p>
+            <h2>Find the Perfect Watch</h2>
+          </div>
+          <button type="button" class="link-arrow" id="viewAllCategoriesBtn">View All Watches →</button>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Featured Products / Bestsellers -->
+    <section class="section-block section-alt" id="bestsellers">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FEATURED PRODUCTS</p>
+            <h2 id="catalogHeading">Our Bestsellers</h2>
+          </div>
+          <div class="catalog-controls">
+            <select id="sortSelect" class="sort-select" aria-label="Sort watches">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="filterPills"></div>
+
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-state hidden" id="emptyState">
+          <p>No watches matched your filter.</p>
+          <button type="button" class="btn btn-gold" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual Editorial Split Banners -->
+    <section class="editorial-section" id="editorial">
+      <div class="editorial-grid">
+        <article class="editorial-panel editorial-men">
+          <div class="editorial-art" id="editorialMenArt"></div>
+          <div class="editorial-copy">
+            <p class="eyebrow">SIGNATURE MENSWEAR</p>
+            <h3>Crafted for What's Next</h3>
+            <p>From boardrooms to weekend escapes, precision chronographs and automatic icons built to stay with you.</p>
+            <button type="button" class="btn btn-gold" data-jump-category="Men's Watches">
+              Explore Men's Collection →
+            </button>
+          </div>
+        </article>
+
+        <article class="editorial-panel editorial-women">
+          <div class="editorial-art" id="editorialWomenArt"></div>
+          <div class="editorial-copy">
+            <p class="eyebrow">MODERN ELEGANCE</p>
+            <h3>Elegance for Every Moment</h3>
+            <p>Refined minimalist silhouettes, warm rose-gold tones, and timeless dials crafted for effortless grace.</p>
+            <button type="button" class="btn btn-gold" data-jump-category="Women's Watches">
+              Explore Women's Collection →
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Secondary Service Row -->
+    <section class="mini-features">
+      <div class="container mini-features-grid">
+        <div><strong>Curated Brands</strong><span>Handpicked horology</span></div>
+        <div><strong>Budget Friendly</strong><span>Picks under ₹5,000</span></div>
+        <div><strong>Gift Packaging</strong><span>Ready-to-present boxes</span></div>
+        <div><strong>SQLite Catalog</strong><span>Live REST API data</span></div>
+        <div><strong>Fast Discovery</strong><span>Smart category filters</span></div>
+        <div><strong>AI Guidance</strong><span>Powered by Groq API</span></div>
+      </div>
+    </section>
+
+    <!-- Watch Stories / Editorial Guides -->
+    <section class="section-block" id="stories">
+      <div class="container">
+        <div class="stories-layout">
+          <div class="stories-intro">
+            <p class="eyebrow">WATCH STORIES</p>
+            <h2>Time Inspires<br />Great Stories</h2>
+            <p>Explore practical buying guides on dial sizes, quartz vs automatic movements, and picking a gift that lasts.</p>
+            <button type="button" class="btn btn-gold" id="askGuideAiBtn">Ask AI a Question →</button>
+          </div>
+          <div class="stories-grid" id="storiesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Band -->
+    <section class="newsletter-band">
+      <div class="container newsletter-inner">
+        <div>
+          <h3>Join Our Newsletter</h3>
+          <p>Receive updates on new arrivals, under-₹5,000 gift picks, and horology stories.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+          <button type="submit" class="btn btn-gold">Subscribe →</button>
+        </form>
+        <p class="newsletter-feedback hidden" id="newsletterFeedback"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo footer-brand">
+          <span class="brand-wordmark">ROYAL TIMECRAFT</span>
+        </div>
+        <p class="footer-note">
+          AI-powered watch shopping mini project built with HTML5, CSS3, JavaScript, FastAPI, SQLite, and Groq API.
+        </p>
+        <p class="footer-tiny">Demo project storefront — checkout & payment processing are out of scope for v1.</p>
+      </div>
+
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><button type="button" class="footer-link" data-jump-category="Men's Watches">Men's Watches</button></li>
+          <li><button type="button" class="footer-link" data-jump-category="Women's Watches">Women's Watches</button></li>
+          <li><button type="button" class="footer-link" data-jump-category="Sports Watches">Sports Watches</button></li>
+          <li><button type="button" class="footer-link" data-jump-category="Luxury Watches">Luxury Watches</button></li>
+          <li><button type="button" class="footer-link" data-jump-category="Smart Watches">Smart Watches</button></li>
+          <li><button type="button" class="footer-link" data-jump-category="Accessories">Accessories</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Assistant</h4>
+        <ul>
+          <li><button type="button" class="footer-link" data-quick-prompt="Suggest a watch under ₹5,000">Under ₹5,000 Picks</button></li>
+          <li><button type="button" class="footer-link" data-quick-prompt="Which watch is suitable for office wear?">Office Wear Guide</button></li>
+          <li><button type="button" class="footer-link" data-quick-prompt="What is the difference between analog and digital watches?">Analog vs Digital</button></li>
+          <li><button type="button" class="footer-link" data-quick-prompt="Recommend a watch as a gift">Gift Recommendations</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact (Demo)</h4>
+        <ul class="contact-list">
+          <li>123 Heritage Avenue, Chennai, TN</li>
+          <li>hello@royaltimecraft.example</li>
+          <li>Mon – Sat: 9:30 AM – 7:00 PM IST</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Royal Timecraft. Academic Mini Project.</span>
+      <span>HTML • CSS • JS • FastAPI • SQLite • Groq</span>
+    </div>
+  </footer>
+
+  <!-- Product Details Modal -->
+  <div class="modal-overlay hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Close modal">×</button>
+      <div class="modal-grid">
+        <div class="modal-image" id="modalImage"></div>
+        <div class="modal-info">
+          <p class="eyebrow" id="modalCategory"></p>
+          <h3 id="modalTitle"></h3>
+          <p class="modal-price" id="modalPrice"></p>
+          <p class="modal-desc" id="modalDescription"></p>
+          <p class="modal-file-hint" id="modalImageHint"></p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-gold" id="modalAskAiBtn">Ask AI About This Watch</button>
+            <button type="button" class="btn btn-outline" id="modalWishlistBtn">Save to Wishlist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Watch Story Modal -->
+  <div class="modal-overlay hidden" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+    <div class="modal-card modal-story">
+      <button type="button" class="modal-close" id="closeStoryModal" aria-label="Close modal">×</button>
+      <p class="eyebrow">WATCH GUIDE</p>
+      <h3 id="storyModalTitle"></h3>
+      <div class="story-body" id="storyModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Floating AI Chatbot Trigger -->
+  <button type="button" class="chat-fab" id="chatFab" aria-label="Open Royal Timecraft AI Chat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+      <path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-5.5A8 8 0 1 1 21 12z" />
+      <circle cx="9" cy="12" r="1" fill="currentColor" />
+      <circle cx="12.5" cy="12" r="1" fill="currentColor" />
+      <circle cx="16" cy="12" r="1" fill="currentColor" />
+    </svg>
+    <span>AI CHAT</span>
+  </button>
+
+  <!-- Chatbot Window -->
+  <aside class="chat-window hidden" id="chatWindow" aria-label="Royal Timecraft AI Assistant">
+    <div class="chat-header">
+      <div>
+        <strong>Royal AI Concierge</strong>
+        <small id="chatSubtitle">Powered by Groq API • Watch Expert</small>
+      </div>
+      <div class="chat-header-actions">
+        <button type="button" id="clearChatBtn" title="Clear chat">Clear</button>
+        <button type="button" id="closeChatBtn" aria-label="Close chat">×</button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-bubble bot">
+        Welcome to <strong>Royal Timecraft</strong>! Ask me for watches under ₹5,000, office wear suggestions, gift ideas, or analog vs digital comparisons.
+      </div>
+    </div>
+
+    <div class="chat-suggestions" id="chatSuggestions">
+      <button type="button" data-prompt="Suggest a watch under ₹5,000">Under ₹5,000</button>
+      <button type="button" data-prompt="Which watch is suitable for office wear?">Office Wear</button>
+      <button type="button" data-prompt="What is the difference between analog and digital watches?">Analog vs Digital</button>
+      <button type="button" data-prompt="Recommend a watch as a gift">Gift Idea</button>
+      <button type="button" data-prompt="Show me premium-looking watches">Luxury Picks</button>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <input
+        type="text"
+        id="chatInput"
+        placeholder="Ask about budgets, styles, or gifts..."
+        maxlength="1000"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" id="chatSendBtn" aria-label="Send message">Send</button>
+    </form>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

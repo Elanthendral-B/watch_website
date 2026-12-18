@@ -1,0 +1,10 @@
+.env
+backend/.env
+*.db
+backend/watches.db
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.vscode/
