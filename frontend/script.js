@@ -1,6 +1,6 @@
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "https://watch-website-3.onrender.com";
 
-// Set to true after saving your downloaded Pinterest watch images inside frontend/images/
+// Set to true only after adding your watch photos inside frontend/images/
 const USE_LOCAL_IMAGES = false;
 
 const CATEGORIES = [
@@ -12,8 +12,8 @@ const CATEGORIES = [
   { name: "Accessories", key: "watch-box", file: "images/watch-box.jpg" },
 ];
 
-// Offline fallback mirrors backend/database.py so the storefront still renders nicely
-// if opened before starting FastAPI.
+// Offline fallback mirrors backend/database.py so the storefront still renders
+// while Render wakes up or if the API is temporarily unreachable.
 const FALLBACK_WATCHES = [
   {
     id: 1,
@@ -158,6 +158,15 @@ const STORIES = [
   },
 ];
 
+function loadSavedWishlist() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem("rt_wishlist") || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 const state = {
   watches: [],
   activeCategory: "all",
@@ -166,7 +175,7 @@ const state = {
   sortBy: "featured",
   backendOnline: false,
   chatHistory: [],
-  wishlist: JSON.parse(localStorage.getItem("rt_wishlist") || "[]"),
+  wishlist: loadSavedWishlist(),
 };
 
 let svgUid = 0;
@@ -180,6 +189,10 @@ function escapeHtml(text) {
     .replaceAll("'", "&#39;");
 }
 
+function sanitizeKey(key) {
+  return String(key || "").replace(/[^a-z0-9-]/gi, "");
+}
+
 function formatINR(value) {
   return `₹${Number(value).toLocaleString("en-IN")}`;
 }
@@ -191,7 +204,7 @@ function formatChatReply(text) {
     .replace(/\n/g, "<br>");
 }
 
-/* Custom Inline Horology Artwork Generator — guarantees crisp offline visuals */
+/* Custom Inline Horology Artwork Generator — keeps visuals crisp with zero external links */
 function buildWatchSVG(key) {
   const id = `w${++svgUid}`;
 
@@ -480,10 +493,15 @@ function getWatchKeyFromImage(imagePath = "") {
   return filename.replace(/\.(jpg|jpeg|png|webp)$/i, "");
 }
 
+function fallbackToSvg(imgEl, key) {
+  if (!imgEl || !imgEl.parentNode) return;
+  imgEl.outerHTML = buildWatchSVG(key);
+}
+
 function renderWatchMedia(imagePath, altText) {
-  const key = getWatchKeyFromImage(imagePath);
+  const key = sanitizeKey(getWatchKeyFromImage(imagePath));
   if (USE_LOCAL_IMAGES && imagePath) {
-    return `<img src="${escapeHtml(imagePath)}" alt="${escapeHtml(altText)}" loading="lazy" />`;
+    return `<img src="${escapeHtml(imagePath)}" alt="${escapeHtml(altText)}" loading="lazy" onerror="fallbackToSvg(this, '${key}')" />`;
   }
   return buildWatchSVG(key);
 }
@@ -492,6 +510,9 @@ function renderWatchMedia(imagePath, altText) {
 async function loadCatalog() {
   const statusDot = document.getElementById("backendStatusDot");
   const statusText = document.getElementById("backendStatusText");
+
+  statusDot.className = "status-dot";
+  statusText.textContent = "Connecting to Render API (first load may take ~30–60s)…";
 
   try {
     const res = await fetch(`${API_BASE_URL}/watches`);
@@ -505,7 +526,7 @@ async function loadCatalog() {
     state.watches = FALLBACK_WATCHES;
     state.backendOnline = false;
     statusDot.className = "status-dot offline";
-    statusText.textContent = "Offline Preview Mode — start FastAPI for live SQLite & Groq AI";
+    statusText.textContent = "Offline Preview Mode — backend unreachable right now";
   }
 
   renderCategories();
@@ -694,7 +715,7 @@ async function openProductModal(watchId) {
       const res = await fetch(`${API_BASE_URL}/watches/${watchId}`);
       if (res.ok) watch = await res.json();
     } catch {
-      // keep cached watch
+      // Keep cached watch if detail fetch fails
     }
   }
   if (!watch) return;
@@ -706,7 +727,7 @@ async function openProductModal(watchId) {
   document.getElementById("modalDescription").textContent = watch.description;
   document.getElementById("modalImageHint").textContent = USE_LOCAL_IMAGES
     ? `Image source: frontend/${watch.image}`
-    : `Preview artwork active. Save your Pinterest photo at frontend/${watch.image} and set USE_LOCAL_IMAGES = true.`;
+    : `Built-in preview artwork active. Save your photo at frontend/${watch.image} and set USE_LOCAL_IMAGES = true to display it.`;
 
   const wishBtn = document.getElementById("modalWishlistBtn");
   const syncWishText = () => {
@@ -807,9 +828,11 @@ async function sendChatMessage(rawMessage) {
     state.chatHistory.push({ role: "assistant", content: data.reply });
   } catch (err) {
     thinkingBubble.classList.add("error");
+    const isNetworkError =
+      err instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(err.message);
     thinkingBubble.innerHTML = formatChatReply(
-      err.message.includes("Failed to fetch")
-        ? "Cannot connect to FastAPI server at http://127.0.0.1:8000. Run uvicorn main:app --reload inside backend/ and configure backend/.env with your Groq API key."
+      isNetworkError
+        ? `Cannot reach the backend at ${API_BASE_URL}. Wait ~30–60s if the free Render server is waking up, then try again.`
         : err.message
     );
   } finally {
@@ -843,9 +866,18 @@ document.addEventListener("DOMContentLoaded", () => {
   updateWishlistCount();
 
   // Render hero & split editorial artwork
-  document.getElementById("heroWatchArt").innerHTML = renderWatchMedia("images/tissot-prx.jpg", "Tissot PRX Powermatic 80");
-  document.getElementById("editorialMenArt").innerHTML = renderWatchMedia("images/titan-chronograph.jpg", "Men's Watches");
-  document.getElementById("editorialWomenArt").innerHTML = renderWatchMedia("images/fossil-minimalist.jpg", "Women's Watches");
+  document.getElementById("heroWatchArt").innerHTML = renderWatchMedia(
+    "images/tissot-prx.jpg",
+    "Tissot PRX Powermatic 80"
+  );
+  document.getElementById("editorialMenArt").innerHTML = renderWatchMedia(
+    "images/titan-chronograph.jpg",
+    "Men's Watches"
+  );
+  document.getElementById("editorialWomenArt").innerHTML = renderWatchMedia(
+    "images/fossil-minimalist.jpg",
+    "Women's Watches"
+  );
 
   renderStories();
   loadCatalog();
@@ -853,9 +885,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // Theme toggle
   document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
 
-  // Mobile nav
+  // Mobile nav toggle & auto-close on link click
+  const navLinks = document.getElementById("navLinks");
   document.getElementById("mobileMenuBtn").addEventListener("click", () => {
-    document.getElementById("navLinks").classList.toggle("open");
+    navLinks.classList.toggle("open");
+  });
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => navLinks.classList.remove("open"));
   });
 
   // Search
@@ -903,16 +939,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Quick wishlist feedback
   document.getElementById("wishlistHeaderBtn").addEventListener("click", () => {
-    if (!state.wishlist.length) {
+    const savedNames = state.watches
+      .filter((w) => state.wishlist.includes(w.id))
+      .map((w) => `${w.name} (${formatINR(w.price)})`);
+    if (!savedNames.length) {
       openChatWithPrompt("Recommend a watch as a gift");
       return;
     }
-    const savedNames = state.watches
-      .filter((w) => state.wishlist.includes(w.id))
-      .map((w) => `${w.name} (${formatINR(w.price)})`)
-      .join(", ");
     toggleChat(true);
-    appendChatBubble("bot", `Your saved wishlist: ${savedNames}`);
+    appendChatBubble("bot", `Your saved wishlist: ${savedNames.join(", ")}`);
   });
 
   // Chat triggers
